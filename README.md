@@ -1,17 +1,57 @@
-# 4-Digit-Finder-Game
-This is logical game in C.
+# 4-Digit Finder
 
-## Game Player Perspective
-This is a logical game. Your Computer randomly decide some 4 digit number, You have to just identify that number by following instruction and rules of game. 
+A logic game in C for the terminal. The computer picks a secret number from 1000 to 9999, and you find it in 20 tries.
 
-1. You have to enter 4 digit no and computer gives you output shown below 
-2. For Ex. computer decide 5684 and you enter 1234 And output will be 1F 0H Ex. 1054 result is 1F 1H ---> F means FULL, No. of digits is      same as entered with position ---> H means HALF, No.of digits same as entered no. with different position 
-3. You have maximum 20 try to solve this puzzle 
-4. If output is 4F it means whole no is same And you WIN...!!!!! 
-5. For any Query Contact : vatsaljagani85@gmail.com
+[![Build and test](https://github.com/VatsalJagani/Game-4-Digit-Finder/actions/workflows/build.yml/badge.svg)](https://github.com/VatsalJagani/Game-4-Digit-Finder/actions/workflows/build.yml)
 
-## Developer Perspective
-4-Digit Finder is a logical game. This program is created in C, Graphics is not used. I am also used some of the functions specific for Windows OS, because I used commands of windows. By removing those command (that dosen't affect working of game) can also use in other OS.
+```
+   4-DIGIT FINDER                                          TRIES LEFT : 17
 
-## Direct from Developer
+   Secret number :  ▒ ▒ ▒ ▒
+
+    #  GUESS   CLUE          #  GUESS   CLUE
+    1   1234   1F 0H         11   ----   -- --
+    2   5678   2F 1H         12   ----   -- --
+    3   1054   1F 1H         13   ----   -- --
+   ...
+
+   F = right digit, right place     H = right digit, wrong place
+   Your guess (1000-9999, q to quit) :
+```
+
+## How to play
+
+- Type a 4-digit guess and press Enter.
+- **F (full):** a digit that is in the right place.
+- **H (half):** a digit that is in the number, but in another place.
+- **4F** means you found it. Your score is the tries you had left.
+- Type **q** to quit.
+
+If the secret is 5684, then 1234 gives **1F 0H** and 1054 gives **1F 1H**.
+
+## Run it
+
+It runs in any terminal on Windows, Linux and macOS.
+
+```sh
+make            # or: gcc -std=c99 -O2 -o 4DigitFinder 4DigitFinder.c
+./4DigitFinder  # add --skip-intro to go straight to the game
+```
+
+On Windows, download `4DigitFinder.exe` from the latest [build](https://github.com/VatsalJagani/Game-4-Digit-Finder/actions/workflows/build.yml) run, or build it with MinGW.
+
+Winners' names and scores are saved to `record4digit.txt` in the folder you play from.
+
+## Tests
+
+```sh
+make test
+```
+
+This runs unit tests for the clue counting (repeated digits included), input checks and saved records, then plays whole games through the real program. GitHub Actions runs them with GCC and Clang, with address and undefined-behaviour sanitizers, on Linux and macOS, and builds the Windows `.exe`.
+
+## Direct from the developer
+
 Special thanks to Haresh Karena and Sanjay Gajjar for giving this idea. It is interesting to apply new ideas in coding.
+
+For any query, contact vatsaljagani85@gmail.com.
