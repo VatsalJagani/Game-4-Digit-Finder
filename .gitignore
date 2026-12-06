@@ -1,0 +1,5 @@
+4DigitFinder
+4DigitFinder.exe
+tests/test_4digit
+*.o
+record4digit.txt
